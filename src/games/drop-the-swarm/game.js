@@ -24,14 +24,27 @@ export const dropTheSwarm = {
 
   // The download goes live when `url` is set. Fill in all four values for the exact file
   // behind that link; the build stops if the checksum is missing.
-  // The VirusTotal link is made from the checksum, so upload the same file there first.
+  // The VirusTotal link is made from the checksum. Upload the same file there first, and set
+  // `scanned` once the report exists.
   download: {
-    platform: "Windows",
-    version: "0.1.4",
-    bytes: 74998181,
-    sha256: "4dfe98a30d1724ab8fb2403a2faa449a14147c922ece2de3cb1da9e25246634a",
-    url: null,
+    platform: "Windows 64-bit",
+    version: "0.1.8",
+    bytes: 75119454,
+    sha256: "ab9d05f66af0aa69f9ce95bd162240c8688171681b245f3be983022856010e56",
+    scanned: true,
+    url: "/drop-the-swarm/download/DropTheSwarm-0.1.8-windows.zip",
+    note: "Unpack the whole ZIP file, then start DropTheSwarm.exe.",
   },
+
+  // From the game's changelog, for the version above
+  news: [
+    "Choose a small, medium or large map, with one, two or three hives. Destroy every hive to win.",
+    "Custom maps: set the sectors, hives, routes and how fast the Swarm grows, and see the map before you start.",
+    "The black hole Sagittarius A is always in the middle of the galaxy, and the Swarm comes from there.",
+    "New planets, stars and asteroids, from crystal worlds to pulsars and triple stars.",
+    "Battles and attacks are small tabs in one row. Press Tab to jump to the next battle.",
+    "Press H to hide the interface during a battle.",
+  ],
 
   // A store without a url is shown as a locked button.
   stores: [

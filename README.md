@@ -17,9 +17,9 @@ Website of the game studio [fern.fun](https://fern.fun). Plain HTML, CSS and a l
 - `tools/make_pixel_font.py`: makes the web font from the game's bitmap font (needs Pillow and fontTools)
 
 ## Publishing a new version of a game
-1. Upload the file where people will download it.
+1. Put the file in `drop-the-swarm/download/` of the published repository (fern-fun.github.io), not in this one. GitHub refuses files over 100 MB.
 2. Upload the same file to VirusTotal.
-3. In the game's `game.js`, set `version`, `bytes`, `sha256` and `url`. The VirusTotal link is made from the checksum.
+3. In the game's `game.js`, set `version`, `bytes`, `sha256`, `url` and `news`. The VirusTotal link is made from the checksum and shown once `scanned` is true.
 
 ## Updating the browser demo
 Replace the whole folder `public/drop-the-swarm/demo/` with a new export from the game's repository. Do not edit the files: the demo checks them by hash. `.gitattributes` keeps Git from changing their line endings, and the published repository needs the same rule.

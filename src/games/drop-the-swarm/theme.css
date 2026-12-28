@@ -43,6 +43,11 @@
 .game-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 48px clamp(48px, 8vw, 128px); align-items: start; max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 96px; }
 .game-status { color: #ffc48a; font: 400 20px/30px var(--pixel); }
 .game-summary { margin: 16px 0 24px; max-width: 34rem; font-size: 1.25rem; }
+.news { margin-top: 48px; max-width: 34rem; }
+.news h2 { font: 400 30px/40px var(--pixel); }
+.news ul { margin-top: 16px; padding: 0; list-style: none; }
+.news li { position: relative; margin-top: 12px; padding-left: 28px; }
+.news li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--union); }
 .download { padding: 16px; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
 .download h3 { margin-bottom: 20px; font: 400 20px/20px var(--pixel); }
 .demo { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 2px solid #2b3a52; }

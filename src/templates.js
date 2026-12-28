@@ -35,7 +35,7 @@ export function downloadPanel(game, { previewReady = false } = {}) {
 
   const main = url
     ? `<a class="game-button game-button--main" href="${url}">Download</a>
-       <p class="download-meta">For ${d.platform}, version ${d.version}, ${megabytes(d.bytes)}</p>`
+       <p class="download-meta">For ${d.platform}, version ${d.version}, ${megabytes(d.bytes)}. ${d.note}</p>`
     : `${lockedButton("Download")}
        <p class="download-meta">For ${d.platform}, not out yet</p>`;
 
@@ -43,7 +43,7 @@ export function downloadPanel(game, { previewReady = false } = {}) {
     ? `<dt>SHA-256</dt>
        <dd><code>${d.sha256}</code><button class="text-button" type="button" data-copy="${d.sha256}">Copy checksum</button></dd>
        <dt>Virus scan</dt>
-       <dd><a href="https://www.virustotal.com/gui/file/${d.sha256}" target="_blank" rel="noopener">See the report on VirusTotal</a></dd>`
+       <dd>${d.scanned ? `<a href="https://www.virustotal.com/gui/file/${d.sha256}" target="_blank" rel="noopener">See the report on VirusTotal</a>` : "VirusTotal report coming soon"}</dd>`
     : `<dt>SHA-256</dt><dd>Comes with the download</dd>
        <dt>Virus scan</dt><dd>VirusTotal report comes with the download</dd>`;
 
@@ -72,6 +72,15 @@ export function downloadPanel(game, { previewReady = false } = {}) {
   <dl class="safety">${safety}</dl>
 </div>`;
 }
+
+// What changed in the version that can be downloaded
+const news = (game, { previewReady = false } = {}) =>
+  game.download.url || previewReady
+    ? `<section class="news">
+  <h2>New in version ${game.download.version}</h2>
+  <ul>${game.news.map((line) => `<li>${line}</li>`).join("")}</ul>
+</section>`
+    : "";
 
 const stage = (game, heading) => `
   <div class="game-stage">
@@ -152,6 +161,7 @@ export const parts = (options) => ({
       [`data:game:${g.slug}`, gameData(g)],
       [`stage:${g.slug}`, stage(g, "h1")],
       [`download:${g.slug}`, downloadPanel(g, options)],
+      [`news:${g.slug}`, news(g, options)],
     ]),
   ),
 });
