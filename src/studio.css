@@ -1,0 +1,83 @@
+:root {
+  --bg: #0d1510;
+  --raised: #16231a;
+  --green: #69f567;
+  --lime: #adf748;
+  --text: #e8f2e9;
+  --muted: #a3b8a7;
+  --gutter: clamp(20px, 5vw, 72px);
+  --sans: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "Fira Code", Consolas, monospace;
+  --pixel-sans: "Pixelify Sans", "Fira Code", monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 0px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.125rem/1.6 var(--sans); overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: var(--green); text-underline-offset: 0.2em; }
+a:hover { color: var(--lime); }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; z-index: 5; padding: 12px 16px; background: var(--bg); }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Menu bar: a small pixel frame that floats over the page. Games recolour it in their theme.css. */
+.site-header {
+  --bar-text: var(--text); --bar-accent: var(--green);
+  position: sticky; top: 12px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: calc(100% - 2 * clamp(10px, 5vw, 72px)); height: 72px; margin: 12px auto 0; padding: 0 4px;
+  border: 16px solid; border-block-width: 16px; border-image: url("/studio/frame.png") 8 fill / 16px stretch; image-rendering: pixelated;
+}
+.brand { display: flex; align-items: center; gap: 14px; margin-block: -10px; color: var(--bar-text); font: 500 1.625rem/1 var(--pixel-sans); text-decoration: none; }
+.brand:hover { color: var(--bar-accent); }
+.brand img { width: 40px; height: 56px; margin-block: -4px; }
+.site-header nav { display: flex; gap: clamp(0px, 1vw, 12px); margin-block: -10px; }
+.site-header nav a { position: relative; padding: 14px 12px 14px 30px; color: var(--bar-text); font: 500 1.25rem/1 var(--pixel-sans); text-decoration: none; }
+.site-header nav a::before { content: ""; position: absolute; left: 6px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: url("/studio/leaf.png") center / 18px; opacity: 0; transform: translateY(6px); transition: opacity .15s steps(2), transform .15s steps(3); }
+.site-header nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--bar-accent); }
+.site-header nav a:is(:hover, :focus-visible, [aria-current])::before { opacity: 1; transform: none; }
+
+/* Footer: the soil under the clearing */
+.site-footer { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; min-height: 220px; padding: 96px var(--gutter) 32px; color: #d3c6ae; font: 400 1.125rem var(--pixel-sans); }
+.site-footer > :not(canvas) { position: relative; padding: 4px 10px; background: #17120c; }
+.soil { position: absolute; inset: -12px 0 0; width: 100%; height: calc(100% + 12px); image-rendering: pixelated; }
+
+/* Hero */
+.hero { position: relative; display: flex; align-items: center; min-height: min(calc(100svh - 24px), 900px); margin-top: -84px; padding: 84px var(--gutter) 0; }
+.fern { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.hero-text { position: relative; max-width: 33rem; padding-bottom: 48px; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.hero p { margin: 24px 0 32px; max-width: 29rem; font-size: 1.25rem; line-height: 1.5; }
+.button { display: inline-block; padding: 14px 24px; background: var(--green); color: #0b1a0d; font: 500 1.375rem/1.2 var(--pixel-sans); text-decoration: none; clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px); }
+.button:hover { background: var(--lime); color: #0b1a0d; }
+
+/* About and contact share one forest clearing */
+.clearing { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: clamp(80px, 9vw, 120px) var(--gutter) 330px; }
+.clearing-scene { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.about, .contact { position: relative; }
+.clearing h2 { margin-bottom: 20px; font: 500 clamp(2.5rem, 4.4vw, 3.75rem)/1.05 var(--pixel-sans); color: var(--green); }
+.clearing p { max-width: 30rem; font-size: 1.25rem; line-height: 1.5; }
+.clearing p + p { margin-top: 16px; }
+.email { display: inline-block; margin-top: 20px; font: 500 clamp(1.5rem, 3vw, 2.25rem)/1.3 var(--pixel-sans); }
+
+@media (max-width: 800px) {
+  .site-header { height: 60px; }
+  .brand img { width: 30px; height: 42px; margin-block: -2px; }
+  .hero { align-items: flex-start; min-height: 0; margin-top: -72px; padding-top: 124px; padding-bottom: 340px; }
+  .hero-text { padding-bottom: 0; }
+  .hero p { font-size: 1.125rem; }
+  .clearing { grid-template-columns: 1fr; padding-bottom: 250px; }
+}
+@media (max-width: 480px) {
+  .site-header { padding: 0; }
+  .brand span { display: none; }
+  .site-header nav { margin-right: -8px; }
+  .site-header nav a { padding: 14px 7px; font-size: 1.125rem; }
+  .site-header nav a::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

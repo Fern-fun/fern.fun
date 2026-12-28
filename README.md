@@ -1,40 +1,29 @@
-<p align="center">
- <a><img width=200px height=200px style="border-radius: 20px" src="https://avatars.githubusercontent.com/u/71661080" alt="Project logo"></a>
-</p>
+# fern.fun
 
-<h1 align="center">Fern.fun</h1>
+Website of the game studio [fern.fun](https://fern.fun). Plain HTML, CSS and a little JavaScript, built with [Vite](https://vitejs.dev/).
 
-<div align="center">
+## Commands
+- `npm run dev`: local preview. Add `?ready` to an address to see the download panel as if the game were out.
+- `npm run build`: puts the finished site in `dist/`. It publishes nothing.
 
-[![GitHub Issues](https://img.shields.io/github/issues/Fern-fun/fern.fun.svg)](https://github.com/Fern-fun/fern.fun/issues)
-[![License](https://img.shields.io/github/license/Fern-fun/fern.fun.svg)](/LICENSE)
+## Where things are
+- `src/studio.config.js`: name, address and e-mail
+- `src/templates.js`: header, footer, game panel and download panel
+- `src/studio.css`, `src/fern.js`: look of the studio and the growing fern
+- `src/clearing.js`: the forest clearing behind About and Contact, and the soil in the footer
+- `tools/draw_studio_art.py`: draws the pixel art in `public/studio/` (needs Pillow)
+- `src/games/<game>/`: one folder per game with its texts and links (`game.js`), look (`theme.css`) and moving background (`scene.js`)
+- `public/games/<game>/`: art of the game
+- `tools/make_pixel_font.py`: makes the web font from the game's bitmap font (needs Pillow and fontTools)
 
-</div>
+## Publishing a new version of a game
+1. Upload the file where people will download it.
+2. Upload the same file to VirusTotal.
+3. In the game's `game.js`, set `version`, `bytes`, `sha256` and `url`. The VirusTotal link is made from the checksum.
 
-## 📝 Table of Contents
+## Adding a game
+1. Copy `src/games/drop-the-swarm/`, change its texts and look, and add it to `src/games/index.js`.
+2. Make its page, like `drop-the-swarm/index.html`, and link its `theme.css` in `index.html`.
 
-<!-- -  -->
-<!-- - [Deployment](#deployment) -->
-<!-- - [Usage](#usage) -->
-<!-- - [Getting Started](#getting_started)
-- [Built Using](#built_using) -->
-
-- [About](#about)
-- [Authors](#authors)
-
-## 🧐 About <a name = "about"></a>
-
-Website for the [Fern.fun](https://fern.fun), something like portfolio.
-
-## ⛏️ Built Using <a name = "built_using"></a>
-
-- [React](https://reactjs.org/)
-- [SCSS](https://sass-lang.com/)
-
-## 📝 License
-
-This project is [MIT](https://github.com/Fern-fun/fern.fun/blob/master/LICENSE) licensed.
-
-## ✍️ Authors <a name = "authors"></a>
-
-- [@MrJacob12](https://github.com/mrjacob12)
+## License
+The code is under the [MIT license](LICENSE). The game art, studio art, logos and texts are not: all rights reserved.

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drop the Swarm, a game by fern.fun</title>
+    <meta name="description" content="Outsmart an endless insect Swarm in a pixel-art space autobattler. You give the orders, your fleet does the fighting." />
+    <meta name="theme-color" content="#0D1510" />
+    <meta property="og:title" content="Drop the Swarm, a game by fern.fun" />
+    <meta property="og:description" content="Outsmart an endless insect Swarm in a pixel-art space autobattler. You give the orders, your fleet does the fighting." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fern.fun/drop-the-swarm/" />
+    <meta property="og:image" content="https://fern.fun/games/drop-the-swarm/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://fern.fun/drop-the-swarm/" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;600;700&family=Pixelify+Sans:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/studio.css" />
+    <link rel="stylesheet" href="/src/games/drop-the-swarm/theme.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <!-- part:header:drop-the-swarm -->
+    <main id="main" class="game game--drop-the-swarm game--page" data-theme-area="drop-the-swarm">
+      <!-- part:stage:drop-the-swarm -->
+
+      <div class="game-body">
+        <div class="game-text">
+          <p class="game-status">In development</p>
+          <p class="game-summary">The Swarm is spreading across the galaxy, one star system at a time. You lead the United Solar Union. Build up your home system, send out your fleets and destroy the hive at the black hole before the Swarm reaches you.</p>
+        </div>
+        <!-- part:download:drop-the-swarm -->
+      </div>
+
+      <section class="sides" aria-label="The two sides">
+        <div class="side side--union">
+          <canvas class="fleet" data-fleet="union" aria-hidden="true"></canvas>
+          <h2>The Union</h2>
+          <p>Few ships, each one valuable. They hold formation, fight from afar and know when to retreat.</p>
+          <ul>
+            <li><img src="/games/drop-the-swarm/lancer.png" width="16" height="16" alt="" /><div><h4>Lancer</h4><p>Fighter. Launches from battleships and strikes in waves.</p></div></li>
+            <li><img src="/games/drop-the-swarm/bastion.png" width="32" height="32" alt="" /><div><h4>Bastion</h4><p>Frigate. Holds the line in front of the big ships.</p></div></li>
+            <li><img src="/games/drop-the-swarm/sovereign.png" width="96" height="96" alt="" /><div><h4>Sovereign</h4><p>Battleship. Long-range guns and a hangar of ten fighters.</p></div></li>
+          </ul>
+        </div>
+        <div class="side side--swarm">
+          <canvas class="fleet" data-fleet="swarm" aria-hidden="true"></canvas>
+          <h2>The Swarm</h2>
+          <p>Living, chitinous and endless. It never retreats, and it always attacks with everything it has.</p>
+          <ul>
+            <li><img src="/games/drop-the-swarm/stinger.png" width="16" height="16" alt="" /><div><h4>Stinger</h4><p>Fighter. Fast, fragile and never alone.</p></div></li>
+            <li><img src="/games/drop-the-swarm/ravager.png" width="32" height="32" alt="" /><div><h4>Ravager</h4><p>Frigate. Has to get close, and does.</p></div></li>
+            <li><img src="/games/drop-the-swarm/leviathan.png" width="96" height="96" alt="" /><div><h4>Leviathan</h4><p>Battleship. A living carrier for ten more fighters.</p></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="features">
+        <h2>How it plays</h2>
+        <div class="feature-list">
+          <div><img src="/games/drop-the-swarm/icon_attack.png" width="48" height="48" alt="" /><h3>Give orders, not clicks</h3><p>Ships fly, aim and protect each other on their own. You choose when to attack, defend, retreat or call for help. The biggest battles have more than a thousand ships.</p></div>
+          <div><img src="/games/drop-the-swarm/icon_time.png" width="48" height="48" alt="" /><h3>The war does not wait</h3><p>Every star system lives in real time. While you watch one battle, another may be starting elsewhere. Fleets that arrive in time drop out of hyperspace and join in.</p></div>
+          <div><img src="/games/drop-the-swarm/icon_warning.png" width="48" height="48" alt="" /><h3>Save it or sacrifice it</h3><p>You cannot be everywhere. Rush to defend a colony, or let it fall and strike where the Swarm is weak.</p></div>
+          <div><img src="/games/drop-the-swarm/icon_map_large.png" width="48" height="48" alt="" /><h3>A new map every game</h3><p>Star systems are laid out differently each time. Build steelworks, farms, shipyards and defence grids, and pick one of three difficulty levels.</p></div>
+        </div>
+      </section>
+
+      <figure class="keyart"><img src="/games/drop-the-swarm/keyart.png" width="1920" height="1080" loading="lazy" alt="A Union fleet of grey and blue ships faces hundreds of red insects pouring out from a black hole" /></figure>
+    </main>
+    <!-- part:footer -->
+  </body>
+</html>

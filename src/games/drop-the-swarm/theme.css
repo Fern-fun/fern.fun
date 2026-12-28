@@ -1,0 +1,107 @@
+/* The look of Drop the Swarm: its colours, frames, buttons and lettering. */
+@font-face { font-family: "Swarm Pixel"; src: url("/games/drop-the-swarm/pixel.woff") format("woff"); font-display: swap; }
+
+.game--drop-the-swarm {
+  --union: #4fc3ff;
+  --swarm: #ff7d6e;
+  --ink: #dce6f0;
+  --dim: #a3b2c7;
+  --pixel: "Swarm Pixel", var(--mono);
+  position: relative;
+  background: #060a14 url("/games/drop-the-swarm/space.png") center top / 1800px;
+  image-rendering: pixelated;
+  color: var(--ink);
+}
+.game--drop-the-swarm a:not(.game-button) { color: var(--union); }
+.game--drop-the-swarm a:not(.game-button):hover { color: #fff; }
+.game--drop-the-swarm :focus-visible { outline-color: var(--union); }
+
+/* The forest breaks up into pixels where the game begins and ends */
+.game--drop-the-swarm::before, .game--drop-the-swarm::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 24px; z-index: 1; pointer-events: none;
+  background:
+    conic-gradient(var(--bg) 25%, #0000 0 50%, var(--bg) 0 75%, #0000 0) 0 0 / 16px 16px repeat-x,
+    conic-gradient(from 90deg at 8px 8px, #0000 75%, var(--bg) 0) 0 16px / 32px 16px repeat-x;
+}
+.game--drop-the-swarm::after { inset: auto 0 0; transform: scaleY(-1); }
+.game--page { margin-top: -84px; }
+.game--page::before, .game--page::after { display: none; }
+.game--page .game-stage { padding-top: 84px; }
+
+/* The menu bar while it floats over the game */
+.site-header[data-theme="drop-the-swarm"] { --bar-text: #dce6f0; --bar-accent: #4fc3ff; background: linear-gradient(#101825, #101825) center / calc(100% - 12px) calc(100% - 4px) no-repeat border-box, linear-gradient(#101825, #101825) center / calc(100% - 4px) calc(100% - 12px) no-repeat border-box; border-image-source: url("/games/drop-the-swarm/panel_solid.png"); }
+.site-header[data-theme="drop-the-swarm"] nav a::before { background-image: url("/games/drop-the-swarm/lancer.png"); width: 16px; height: 16px; margin-top: -8px; background-size: 16px; }
+
+/* Battle and logo */
+.game-stage { position: relative; display: grid; place-items: center; min-height: clamp(440px, 68vh, 680px); }
+.game-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game-title { position: relative; padding: 48px 20px; text-align: center; background: radial-gradient(closest-side, #060a14d9 40%, #060a1400); }
+.game-logo { display: block; width: 576px; margin: 0 auto; }
+.game-tagline { margin-top: 24px; font: 400 20px/30px var(--pixel); text-wrap: balance; }
+
+/* Text and download */
+.game-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 48px clamp(48px, 8vw, 128px); align-items: start; max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 96px; }
+.game-status { color: #ffc48a; font: 400 20px/30px var(--pixel); }
+.game-summary { margin: 16px 0 24px; max-width: 34rem; font-size: 1.25rem; }
+.download { padding: 16px; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
+.download h3 { margin-bottom: 20px; font: 400 20px/20px var(--pixel); }
+.download-meta { margin-top: 8px; color: var(--dim); font-size: 1rem; line-height: 1.4; }
+.game-button {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; margin: 0;
+  border: 16px solid; border-block-width: 16px; border-image: url("/games/drop-the-swarm/menu_steel_normal.png") 8 fill / 16px stretch;
+  background: none; color: #101825; font: 400 20px/16px var(--pixel); text-align: center; text-decoration: none; cursor: pointer;
+}
+.game-button:hover { border-image-source: url("/games/drop-the-swarm/menu_steel_hover.png"); }
+.game-button:active { border-image-source: url("/games/drop-the-swarm/menu_steel_pressed.png"); }
+.game-button:disabled { border-image-source: url("/games/drop-the-swarm/menu_steel_disabled.png"); color: var(--dim); cursor: not-allowed; }
+.lock { width: 24px; height: 24px; margin: -4px 0; background: url("/games/drop-the-swarm/icon_locked.png") center / 24px; }
+.stores { display: grid; gap: 16px; margin-top: 24px; }
+.stores .download-meta { margin-top: 4px; }
+.safety { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+.safety dt { color: var(--dim); }
+.safety dd + dt { margin-top: 12px; }
+.safety code { display: block; font: 400 0.875rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.text-button { padding: 6px 0; border: 0; background: none; color: var(--union); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.text-button:hover { color: #fff; }
+
+/* The game's own page */
+.sides { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.side { border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
+.fleet { display: block; width: 100%; height: 220px; background: #0a1226; }
+.side--swarm .fleet { background: #1d0a14; }
+.side > :not(canvas) { margin-inline: 16px; }
+.side h2, .features h2 { font: 400 40px/40px var(--pixel); }
+.side h2 { margin-top: 28px; }
+.side--union h2 { color: var(--union); }
+.side--swarm h2 { color: var(--swarm); }
+.side > p { margin-block: 16px 24px; }
+.side li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px 0; border-top: 2px solid #2b3a52; }
+.side--swarm li { border-color: #4d1f2e; }
+.side li img { justify-self: center; }
+.side li img[width="16"] { width: 32px; }
+.side li img[width="32"] { width: 64px; }
+.side li img[width="96"] { width: 96px; margin-block: -16px; }
+.side h4 { font: 400 20px/30px var(--pixel); }
+.side li p { font-size: 1rem; line-height: 1.45; }
+.features { max-width: 1240px; margin: 0 auto; padding: 96px var(--gutter); }
+.feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+.feature-list > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px 20px; padding: 12px; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
+.feature-list h3 { align-self: center; font: 400 20px/26px var(--pixel); color: var(--union); }
+.feature-list p { grid-column: 2; font-size: 1.0625rem; }
+.keyart { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 96px; }
+.keyart img { display: block; width: 100%; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 / 16px stretch; }
+
+@media (max-width: 900px) {
+  .game-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+  .download { max-width: 404px; width: 100%; }
+}
+@media (max-width: 760px) {
+  .game-stage { min-height: 460px; }
+  .game-logo { width: 288px; }
+  .sides, .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .features { padding-block: 72px; }
+  .feature-list > div { padding: 4px; }
+  .side > :not(canvas) { margin-inline: 4px; }
+  .side li { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+  .side li img[width="96"] { width: 72px; }
+}

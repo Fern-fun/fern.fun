@@ -1,0 +1,101 @@
+// HTML shared by the pages. vite.config.js puts it into the pages at build time,
+// so the finished site is plain HTML that works without JavaScript.
+import { studio } from "./studio.config.js";
+import { games } from "./games/index.js";
+
+export const header = (theme) => `
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"${theme ? ` data-theme="${theme}"` : ""}>
+  <a class="brand" href="/"><img src="/studio/logo_pixel.png" width="20" height="28" alt="" /><span>fern.fun</span></a>
+  <nav aria-label="Main">
+    <a href="/#games">Games</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+</header>`;
+
+export const footer = () => `
+<footer class="site-footer">
+  <canvas class="soil" aria-hidden="true"></canvas>
+  <p>© ${new Date().getFullYear()} ${studio.name}</p>
+  <a href="mailto:${studio.email}">${studio.email}</a>
+</footer>`;
+
+const megabytes = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
+
+const lockedButton = (label) =>
+  `<button class="game-button" type="button" disabled><span class="lock" aria-hidden="true"></span>${label}</button>`;
+
+export function downloadPanel(game, { previewReady = false } = {}) {
+  const d = game.download;
+  const url = d.url ?? (previewReady ? "#download" : null);
+  if (d.url && !/^[0-9a-f]{64}$/.test(d.sha256 ?? "")) {
+    throw new Error(`${game.title}: the download has a url but no valid SHA-256 checksum`);
+  }
+
+  const main = url
+    ? `<a class="game-button game-button--main" href="${url}">Download</a>
+       <p class="download-meta">For ${d.platform}, version ${d.version}, ${megabytes(d.bytes)}</p>`
+    : `${lockedButton("Download")}
+       <p class="download-meta">For ${d.platform}, not out yet</p>`;
+
+  const safety = url
+    ? `<dt>SHA-256</dt>
+       <dd><code>${d.sha256}</code><button class="text-button" type="button" data-copy="${d.sha256}">Copy checksum</button></dd>
+       <dt>Virus scan</dt>
+       <dd><a href="https://www.virustotal.com/gui/file/${d.sha256}" target="_blank" rel="noopener">See the report on VirusTotal</a></dd>`
+    : `<dt>SHA-256</dt><dd>Comes with the download</dd>
+       <dt>Virus scan</dt><dd>VirusTotal report comes with the download</dd>`;
+
+  const stores = game.stores
+    .map((s) =>
+      s.url
+        ? `<li><a class="game-button" href="${s.url}">${s.name}</a></li>`
+        : `<li>${lockedButton(s.name)}<p class="download-meta">Coming soon</p></li>`,
+    )
+    .join("");
+
+  return `
+<div class="download" id="download">
+  <h3>Get the game</h3>
+  ${main}
+  <ul class="stores">${stores}</ul>
+  <dl class="safety">${safety}</dl>
+</div>`;
+}
+
+const stage = (game, heading) => `
+  <div class="game-stage">
+    <canvas class="game-scene" data-scene="${game.slug}" aria-hidden="true"></canvas>
+    <div class="game-title">
+      <${heading}><img class="game-logo" src="${game.logo.src}" width="${game.logo.width}" height="${game.logo.height}" alt="${game.title}" /></${heading}>
+      <p class="game-tagline">${game.tagline}</p>
+    </div>
+  </div>`;
+
+const gamePanel = (game, options) => `
+<section class="game game--${game.slug}" data-theme-area="${game.slug}" aria-label="${game.title}">
+  ${stage(game, "h2")}
+  <div class="game-body">
+    <div class="game-text">
+      <p class="game-status">${game.status}</p>
+      <p class="game-summary">${game.summary}</p>
+      <p><a href="/${game.slug}/">More about ${game.title}</a></p>
+    </div>
+    ${downloadPanel(game, options)}
+  </div>
+</section>`;
+
+export const parts = (options) => ({
+  header: header(),
+  footer: footer(),
+  games: games.map((g) => gamePanel(g, options)).join(""),
+  email: `<a class="email" href="mailto:${studio.email}">${studio.email}</a>`,
+  ...Object.fromEntries(
+    games.flatMap((g) => [
+      [`header:${g.slug}`, header(g.slug)],
+      [`stage:${g.slug}`, stage(g, "h1")],
+      [`download:${g.slug}`, downloadPanel(g, options)],
+    ]),
+  ),
+});
