@@ -9,6 +9,11 @@ export const dropTheSwarm = {
     "A pixel-art space autobattler where you command the United Solar Union against an endless insect Swarm. You give the orders, your fleet does the fighting.",
   status: "In development",
 
+  // For search engines
+  genres: ["Strategy", "Autobattler", "Science fiction"],
+  platforms: ["Windows", "Android"],
+  images: [`${art}/share.jpg`, `${art}/keyart.png`],
+
   // The download goes live when `url` is set. Fill in all four values for the exact file
   // behind that link; the build stops if the checksum is missing.
   // The VirusTotal link is made from the checksum, so upload the same file there first.

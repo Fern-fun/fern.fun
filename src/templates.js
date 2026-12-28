@@ -86,14 +86,61 @@ const gamePanel = (game, options) => `
   </div>
 </section>`;
 
+// Structured data (schema.org), which tells search engines what the pages are about.
+const jsonLd = (data) =>
+  `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>`;
+
+const organization = {
+  "@type": "Organization",
+  "@id": `${studio.url}/#studio`,
+  name: studio.name,
+  url: `${studio.url}/`,
+  logo: `${studio.url}/studio/icon_512.png`,
+  email: studio.email,
+  description: `Indie game studio run by ${studio.author}`,
+};
+
+const homeData = () =>
+  jsonLd({
+    "@graph": [
+      { "@type": "WebSite", "@id": `${studio.url}/#site`, name: studio.name, url: `${studio.url}/`, inLanguage: "en", publisher: { "@id": organization["@id"] } },
+      organization,
+    ],
+  });
+
+const gameData = (game) =>
+  jsonLd({
+    "@type": "VideoGame",
+    name: game.title,
+    url: `${studio.url}/${game.slug}/`,
+    description: game.summary,
+    image: game.images.map((src) => studio.url + src),
+    genre: game.genres,
+    gamePlatform: game.platforms,
+    playMode: "SinglePlayer",
+    inLanguage: "en",
+    creativeWorkStatus: game.status,
+    author: organization,
+    publisher: { "@id": organization["@id"] },
+  });
+
+export const sitemap = () =>
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", ...games.map((g) => `${g.slug}/`)].map((path) => `  <url><loc>${studio.url}/${path}</loc></url>`).join("\n")}
+</urlset>
+`;
+
 export const parts = (options) => ({
   header: header(),
   footer: footer(),
+  "data:home": homeData(),
   games: games.map((g) => gamePanel(g, options)).join(""),
   email: `<a class="email" href="mailto:${studio.email}">${studio.email}</a>`,
   ...Object.fromEntries(
     games.flatMap((g) => [
       [`header:${g.slug}`, header(g.slug)],
+      [`data:game:${g.slug}`, gameData(g)],
       [`stage:${g.slug}`, stage(g, "h1")],
       [`download:${g.slug}`, downloadPanel(g, options)],
     ]),

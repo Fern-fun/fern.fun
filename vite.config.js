@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
-import { parts } from "./src/templates.js";
+import { parts, sitemap } from "./src/templates.js";
 import { games } from "./src/games/index.js";
 
 const page = (file) => resolve(__dirname, file);
@@ -8,6 +8,9 @@ const page = (file) => resolve(__dirname, file);
 // Replaces <!-- part:name --> in the pages with the HTML from src/templates.js.
 const templates = () => ({
   name: "fern-templates",
+  generateBundle() {
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() });
+  },
   transformIndexHtml: {
     enforce: "pre",
     transform(html, ctx) {

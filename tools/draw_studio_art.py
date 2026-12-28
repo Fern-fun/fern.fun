@@ -84,3 +84,10 @@ for p in ((6, 2), (5, 3), (4, 4), (3, 5), (2, 6), (1, 7)): d.point([p], fill="#2
 img.save(OUT / "leaf.png")
 logo = Image.open(ROOT / "public/logo.png").convert("RGBA").getchannel("A").resize((20, 28), Image.Resampling.BOX).point(lambda a: 255 if a > 105 else 0)
 img = Image.new("RGBA", (20, 28), "#adf748"); img.putalpha(logo); img.save(OUT / "logo_pixel.png")
+
+# Square icons for phones and search results
+for size, scale, name in ((180, 5, "touch_icon"), (512, 14, "icon_512")):
+    big = img.resize((img.width * scale, img.height * scale), Image.Resampling.NEAREST)
+    icon = Image.new("RGB", (size, size), "#0d1510")
+    icon.paste(big, ((size - big.width) // 2, (size - big.height) // 2), big)
+    icon.save(OUT / f"{name}.png")
