@@ -45,6 +45,7 @@
 .game-summary { margin: 16px 0 24px; max-width: 34rem; font-size: 1.25rem; }
 .download { padding: 16px; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
 .download h3 { margin-bottom: 20px; font: 400 20px/20px var(--pixel); }
+.demo { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 2px solid #2b3a52; }
 .download-meta { margin-top: 8px; color: var(--dim); font-size: 1rem; line-height: 1.4; }
 .game-button {
   display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; margin: 0;

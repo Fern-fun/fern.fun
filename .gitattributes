@@ -1,0 +1,2 @@
+# The browser demo checks its files by hash when it starts, so Git must not touch their line endings.
+public/drop-the-swarm/demo/** -text

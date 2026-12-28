@@ -1,0 +1,49 @@
+/* All sizes are art pixels: main.js sets --px to the size of one, like UiKit does in the game. */
+@font-face { font-family: Pixel; src: url(pixel_5x7.woff) format("woff"); font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+:root { --px: 2px; }
+html, body { height: 100%; overflow: hidden; background: #080a14; color: #dfe6f2; font: calc(9 * var(--px)) / 1.25 Pixel, monospace; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+img { image-rendering: pixelated; display: block; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.panel, button, .button { border: calc(8 * var(--px)) solid; border-image: url(art/ui/panel_solid.png) 8 fill / calc(8 * var(--px)); image-rendering: pixelated; }
+button, .button { color: inherit; font: inherit; line-height: 1; cursor: pointer; padding: calc(2 * var(--px)) calc(3 * var(--px)); background: none; text-decoration: none; border-image-source: url(art/ui/button_normal.png); }
+button:active, .button:active { border-image-source: url(art/ui/button_pressed.png) !important; }
+button.active { border-image-source: url(art/ui/button_active.png); }
+@media (hover: hover) { button:hover, .button:hover { border-image-source: url(art/ui/button_hover.png); } }
+button:focus-visible, .button:focus-visible { outline: var(--px) solid #7fd8ff; }
+
+/* The strength is in the middle, but moves aside when the buttons need the place. */
+#top { position: fixed; inset: calc(6 * var(--px) + env(safe-area-inset-top)) calc(6 * var(--px) + env(safe-area-inset-right)) auto calc(6 * var(--px) + env(safe-area-inset-left)); display: grid; grid-template-columns: 1fr minmax(0, calc(180 * var(--px))) 1fr; column-gap: calc(4 * var(--px)); align-items: start; pointer-events: none; }
+#strength { grid-column: 2; }
+.numbers { display: flex; justify-content: space-between; margin-bottom: calc(2 * var(--px)); }
+#union { color: #7fd8ff; font-weight: 400; } #swarm { color: #ffb347; font-weight: 400; }
+#bar { display: flex; gap: calc(2 * var(--px)); height: calc(4 * var(--px)); }
+#bar i { background-size: calc(8 * var(--px)) calc(4 * var(--px)); image-rendering: pixelated; }
+#unionBar { background-image: url(art/ui/bar_union.png); } #swarmBar { background-image: url(art/ui/bar_swarm.png); }
+
+#tools { grid-column: 3; justify-self: end; pointer-events: auto; display: flex; border-width: calc(4 * var(--px)); border-image-width: calc(8 * var(--px)); }
+#tools button { border: 0; padding: calc(3 * var(--px)); color: #8c9db5; }
+#tools button:hover { color: #dfe6f2; }
+#tools svg { display: block; width: calc(16 * var(--px)); height: calc(16 * var(--px)); fill: currentColor; shape-rendering: crispEdges; }
+#sound .off, #sound.muted .on { display: none; } #sound.muted .off { display: inline; }
+#speeds { display: flex; } #speeds img { width: calc(16 * var(--px)); opacity: .5; } #speeds .active img { opacity: 1; }
+
+#orders { position: fixed; bottom: calc(8 * var(--px) + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: calc(6 * var(--px)); }
+#orders button { display: flex; align-items: center; justify-content: center; gap: calc(2 * var(--px)); width: calc(88 * var(--px)); height: calc(34 * var(--px)); padding: 0; }
+#orders img { width: calc(24 * var(--px)); margin: calc(-3 * var(--px)) 0; }
+#hint { position: fixed; bottom: calc(48 * var(--px) + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(94vw, calc(330 * var(--px))); text-align: center; color: #b9c6da; text-shadow: var(--px) var(--px) #080a14; pointer-events: none; }
+
+#dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(96vw, calc(330 * var(--px))); max-height: calc(100% - 68 * var(--px)); /* Leaves the row of buttons free. */ overflow: auto; text-align: center; }
+#picture { max-width: 90%; margin: 0 auto calc(5 * var(--px)); }
+h1 { font: inherit; color: #ffd27f; margin-bottom: calc(5 * var(--px)); }
+#text p { margin-bottom: calc(5 * var(--px)); } #text .note { color: #ffd27f; } #text .union { color: #7fd8ff; } #text .swarm { color: #ffb347; }
+#choices { display: flex; flex-wrap: wrap; gap: calc(4 * var(--px)); justify-content: center; }
+#choices .card { flex: 1 1 calc(88 * var(--px)); max-width: calc(140 * var(--px)); line-height: 1.25; }
+.card img { width: calc(24 * var(--px)); margin: 0 auto calc(3 * var(--px)); } .card small { font-size: inherit; color: #8c9db5; display: block; }
+#stats { position: fixed; left: 8px; bottom: 8px; font: 12px monospace; pointer-events: none; }
+/* main.js sets this where the panels do not fit next to each other. */
+.narrow #top { display: flex; flex-direction: column-reverse; align-items: center; gap: calc(4 * var(--px)); }
+.narrow #tools { align-self: end; } .narrow #strength { width: 100%; max-width: calc(180 * var(--px)); }
+.narrow #orders { gap: calc(2 * var(--px)); } .narrow #orders button { width: calc(64 * var(--px)); } .narrow #orders img { display: none; }
+.narrow #choices .card { flex-basis: 100%; max-width: none; } .narrow .card img { display: none; }

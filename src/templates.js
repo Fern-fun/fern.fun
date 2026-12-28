@@ -55,9 +55,18 @@ export function downloadPanel(game, { previewReady = false } = {}) {
     )
     .join("");
 
+  const demo = game.demo
+    ? `<div class="demo">
+    <h3>${game.demo.title}</h3>
+    <a class="game-button" href="${game.demo.url}">${game.demo.button}</a>
+    <p class="download-meta">${game.demo.note}</p>
+  </div>`
+    : "";
+
   return `
 <div class="download" id="download">
-  <h3>Get the game</h3>
+  ${demo}
+  <h3>Get the full game</h3>
   ${main}
   <ul class="stores">${stores}</ul>
   <dl class="safety">${safety}</dl>

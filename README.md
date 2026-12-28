@@ -21,6 +21,9 @@ Website of the game studio [fern.fun](https://fern.fun). Plain HTML, CSS and a l
 2. Upload the same file to VirusTotal.
 3. In the game's `game.js`, set `version`, `bytes`, `sha256` and `url`. The VirusTotal link is made from the checksum.
 
+## Updating the browser demo
+Replace the whole folder `public/drop-the-swarm/demo/` with a new export from the game's repository. Do not edit the files: the demo checks them by hash. `.gitattributes` keeps Git from changing their line endings, and the published repository needs the same rule.
+
 ## Adding a game
 1. Copy `src/games/drop-the-swarm/`, change its texts and look, and add it to `src/games/index.js`.
 2. Make its page, like `drop-the-swarm/index.html`, and link its `theme.css` in `index.html`.

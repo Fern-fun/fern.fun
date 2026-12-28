@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Space battle demo of Drop the Swarm: three battles, one fleet and the orders that keep it alive. The full game is larger.">
+<meta name="theme-color" content="#080a14">
+<title>Drop the Swarm: Space Battle Demo</title>
+<link rel="icon" href="art/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="top">
+  <header id="strength" class="panel" hidden>
+    <div class="numbers"><span>UNION <b id="union">0</b></span><span><b id="swarm">0</b> SWARM</span></div>
+    <div id="bar"><i id="unionBar"></i><i id="swarmBar"></i></div>
+  </header>
+  <nav id="tools" class="panel">
+    <span id="speeds" hidden>
+      <button data-speed="0"><img src="art/ui/icon_pause.png" alt="Pause"></button>
+      <button data-speed="1"><img src="art/ui/icon_speed_1.png" alt="Normal speed"></button>
+      <button data-speed="2"><img src="art/ui/icon_speed_2.png" alt="Double speed"></button>
+      <button data-speed="4"><img src="art/ui/icon_speed_4.png" alt="Four times the speed"></button>
+    </span>
+    <button id="sound" title="Sound">
+      <svg viewBox="0 0 16 16"><path d="M2 6h2v4H2zM4 5h2v6H4zM6 3h2v10H6z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1z"/><path class="off" d="M10 6h1v1h-1zM11 7h1v2h-1zM12 6h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1z"/></svg>
+    </button>
+    <button id="fullscreen" title="Full screen">
+      <svg viewBox="0 0 16 16"><path d="M2 3h4v1H3v3H2zM10 3h4v4h-1V4h-3zM2 9h1v3h3v1H2zM13 9h1v4h-4v-1h3z"/></svg>
+    </button>
+  </nav>
+</div>
+<p id="hint" hidden></p>
+<footer id="orders" hidden>
+  <button data-order="0"><img src="art/ui/icon_attack.png" alt="">ATTACK</button>
+  <button data-order="1"><img src="art/ui/icon_defend.png" alt="">DEFEND</button>
+  <button data-order="2"><img src="art/ui/icon_retreat.png" alt="">RETREAT</button>
+</footer>
+<section id="dialog" class="panel">
+  <img id="picture" src="art/ui/logo.png" alt="Drop the Swarm">
+  <h1 id="title" hidden></h1>
+  <div id="text"><p>THEY HAVE THE NUMBERS. YOU HAVE THE TACTICS.</p><p class="note">THIS DEMO SHOWS ONLY THE SPACE BATTLES. THE FULL GAME ALSO HAS PLANETS, SHIPYARDS AND A GALAXY MAP.</p></div>
+  <div id="choices"><button id="play">PLAY THE DEMO</button></div>
+</section>
+<pre id="stats" hidden></pre>
+<noscript>THIS DEMO NEEDS JAVASCRIPT.</noscript>
+<!-- fern.fun runs behind Cloudflare, whose Rocket Loader would otherwise rewrite this script. -->
+<script data-cfasync="false" type="module" src="main.js"></script>
+</body>
+</html>
