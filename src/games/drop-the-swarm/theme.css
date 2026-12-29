@@ -48,6 +48,7 @@
 .news ul { margin-top: 16px; padding: 0; list-style: none; }
 .news li { position: relative; margin-top: 12px; padding-left: 28px; }
 .news li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--union); }
+.game-privacy { margin-top: 32px; }
 .download { padding: 16px; border: 16px solid; border-image: url("/games/drop-the-swarm/panel_solid.png") 8 fill / 16px stretch; }
 .download h3 { margin-bottom: 20px; font: 400 20px/20px var(--pixel); }
 .demo { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 2px solid #2b3a52; }

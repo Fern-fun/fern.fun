@@ -1,7 +1,7 @@
 // HTML shared by the pages. vite.config.js puts it into the pages at build time,
 // so the finished site is plain HTML that works without JavaScript.
 import { studio } from "./studio.config.js";
-import { games } from "./games/index.js";
+import { games, gamePaths } from "./games/index.js";
 
 export const header = (theme) => `
 <a class="skip" href="#main">Skip to content</a>
@@ -145,7 +145,7 @@ const gameData = (game) =>
 export const sitemap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...games.map((g) => `${g.slug}/`)].map((path) => `  <url><loc>${studio.url}/${path}</loc></url>`).join("\n")}
+${["", ...gamePaths].map((path) => `  <url><loc>${studio.url}/${path}</loc></url>`).join("\n")}
 </urlset>
 `;
 

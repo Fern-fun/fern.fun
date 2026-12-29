@@ -3,3 +3,6 @@
 import { dropTheSwarm } from "./drop-the-swarm/game.js";
 
 export const games = [dropTheSwarm];
+
+// Addresses of all pages of the games
+export const gamePaths = games.flatMap((g) => [`${g.slug}/`, ...(g.privacy ? [`${g.slug}/privacy/`] : [])]);

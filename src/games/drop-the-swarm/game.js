@@ -9,6 +9,9 @@ export const dropTheSwarm = {
     "A pixel-art space autobattler where you command the United Solar Union against an endless insect Swarm. You give the orders, your fleet does the fighting.",
   status: "In development",
 
+  // The page <slug>/privacy/, which Google Play links to. Change it before the game handles data differently.
+  privacy: true,
+
   // For search engines
   genres: ["Strategy", "Autobattler", "Science fiction"],
   platforms: ["Windows", "Android"],
