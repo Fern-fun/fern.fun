@@ -1,0 +1,80 @@
+/* The layout that all games share. Each game's theme.css sets the colours, frames and lettering used here. */
+.game { position: relative; color: var(--ink); image-rendering: pixelated; }
+.game a:not(.game-button) { color: var(--accent); }
+.game a:not(.game-button):hover { color: #fff; }
+.game :focus-visible { outline-color: var(--accent); }
+.game--page { margin-top: -84px; }
+.game--page .game-stage { padding-top: 84px; }
+
+/* Moving picture and logo */
+.game-stage { position: relative; display: grid; place-items: center; min-height: clamp(440px, 68vh, 680px); }
+.game-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game-title { position: relative; padding: 48px 20px; text-align: center; background: radial-gradient(closest-side, rgb(var(--shade) / .85) 40%, rgb(var(--shade) / 0)); }
+.game-logo { display: block; width: var(--logo, 576px); margin: 0 auto; }
+.game-tagline { margin-top: 24px; font: 400 20px/30px var(--pixel); text-wrap: balance; }
+
+/* Smaller, as one row in the list on the home page */
+.game-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 16px solid; border-image: var(--card-frame, var(--panel)); background-clip: padding-box; }
+.game-card .game-stage { min-height: 340px; }
+.game-card .game-title { padding: 32px 16px; }
+.game-card .game-logo { width: calc(var(--logo, 576px) / 2); }
+.game-card .game-tagline { display: none; }
+.game-card-text { align-self: center; padding: 24px clamp(16px, 3vw, 40px); }
+.game-card .game-summary { margin: 12px 0 24px; font-size: 1.125rem; }
+.game-card .game-button { max-width: 340px; }
+
+/* Text and download */
+.game-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 48px clamp(48px, 8vw, 128px); align-items: start; max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 96px; }
+.game-status { color: var(--highlight); font: 400 20px/30px var(--pixel); }
+.game-summary { margin: 16px 0 24px; max-width: 34rem; font-size: 1.25rem; }
+.news { margin-top: 48px; max-width: 34rem; }
+.news h2 { font: 400 30px/40px var(--heading, var(--pixel)); }
+.news ul { margin-top: 16px; padding: 0; list-style: none; }
+.news li { position: relative; margin-top: 12px; padding-left: 28px; }
+.news li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--accent); }
+.game-privacy { margin-top: 32px; }
+.download { padding: 16px; border: 16px solid; border-image: var(--panel); }
+.download h3 { margin-bottom: 20px; font: 400 20px/20px var(--pixel); }
+.demo { margin-bottom: 28px; padding-bottom: 28px; border-bottom: 2px solid var(--line); }
+.download-meta { margin-top: 8px; color: var(--dim); font-size: 1rem; line-height: 1.4; }
+.game-button {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 0; margin: 0;
+  border: 16px solid; border-block-width: 16px; border-image: var(--button);
+  background: none; color: var(--button-ink); font: 400 20px/16px var(--pixel); text-align: center; text-decoration: none; cursor: pointer;
+}
+.game-button:hover { border-image: var(--button-hover); }
+.game-button:active { border-image: var(--button-pressed); }
+.game-button:disabled { border-image: var(--button-disabled); color: var(--dim); cursor: not-allowed; }
+.lock { width: 24px; height: 24px; margin: -4px 0; background: url("/games/drop-the-swarm/icon_locked.png") center / 24px; }
+.stores { display: grid; gap: 16px; margin-top: 24px; }
+.stores .download-meta { margin-top: 4px; }
+.safety { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+.safety dt { color: var(--dim); }
+.safety dd + dt { margin-top: 12px; }
+.safety code { display: block; font: 400 0.875rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.text-button { padding: 6px 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.text-button:hover { color: #fff; }
+
+.features { max-width: 1240px; margin: 0 auto; padding: 96px var(--gutter); }
+.features h2 { font: 400 40px/40px var(--heading, var(--pixel)); }
+.feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+.feature-list > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px 20px; padding: 12px; border: 16px solid; border-image: var(--panel); }
+.feature-list h3 { align-self: center; font: 400 20px/26px var(--pixel); color: var(--accent); }
+.feature-list p { grid-column: 2; font-size: 1.0625rem; }
+.keyart { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 96px; }
+.keyart img { display: block; width: 100%; border: 16px solid; border-image: var(--panel); }
+
+@media (max-width: 900px) {
+  .game-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 72px; }
+  .download { max-width: 404px; width: 100%; }
+}
+@media (max-width: 760px) {
+  .game-card { grid-template-columns: minmax(0, 1fr); }
+  .game-card .game-stage { min-height: 260px; }
+  .game-card-text { padding: 16px 12px 20px; }
+  .game-stage { min-height: 460px; }
+  .game-logo { width: calc(var(--logo, 576px) / 2); }
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+  .features { padding-block: 72px; }
+  .feature-list > div { padding: 4px; }
+}

@@ -26,6 +26,12 @@ const megabytes = (bytes) => `${Math.round(bytes / 1024 / 1024)} MB`;
 const lockedButton = (label) =>
   `<button class="game-button" type="button" disabled><span class="lock" aria-hidden="true"></span>${label}</button>`;
 
+// A version of the game that runs in the browser
+const browserVersion = (v) => `
+    <h3>${v.title}</h3>
+    <a class="game-button" href="${v.url}">${v.button}</a>
+    <p class="download-meta">${v.note}</p>`;
+
 export function downloadPanel(game, { previewReady = false } = {}) {
   const d = game.download;
   const url = d.url ?? (previewReady ? "#download" : null);
@@ -55,13 +61,7 @@ export function downloadPanel(game, { previewReady = false } = {}) {
     )
     .join("");
 
-  const demo = game.demo
-    ? `<div class="demo">
-    <h3>${game.demo.title}</h3>
-    <a class="game-button" href="${game.demo.url}">${game.demo.button}</a>
-    <p class="download-meta">${game.demo.note}</p>
-  </div>`
-    : "";
+  const demo = game.demo ? `<div class="demo">${browserVersion(game.demo)}</div>` : "";
 
   return `
 <div class="download" id="download">
@@ -161,8 +161,8 @@ export const parts = (options) => ({
       [`header:${g.slug}`, header(g.slug)],
       [`data:game:${g.slug}`, gameData(g)],
       [`stage:${g.slug}`, stage(g, "h1")],
-      [`download:${g.slug}`, downloadPanel(g, options)],
-      [`news:${g.slug}`, news(g, options)],
+      ...(g.download ? [[`download:${g.slug}`, downloadPanel(g, options)], [`news:${g.slug}`, news(g, options)]] : []),
+      ...(g.play ? [[`play:${g.slug}`, `<div class="download">${browserVersion(g.play)}</div>`]] : []),
       ...(g.androidTest
         ? [[`test:group:${g.slug}`, testButton(g.androidTest.group, "Open group")], [`test:store:${g.slug}`, testButton(g.androidTest.store, "Google Play")]]
         : []),

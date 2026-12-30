@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>IdleWorld</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a12; }
+    canvas { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 20px; background: #0d0a12; color: #d9a441; font: 28px Georgia, serif; text-align: center; }
+    #track { width: min(420px, 70vw); height: 14px; border: 2px solid #7a5524; background: #1a1420; }
+    #bar { width: 0; height: 100%; background: #8e1f22; }
+    #error { max-width: 80vw; font: 16px sans-serif; color: #e8dcc8; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <div>IdleWorld</div>
+    <div id="track"><div id="bar"></div></div>
+    <div id="error"></div>
+  </div>
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/WebGL.data.unityweb",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb",
+      codeUrl: "Build/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DeepVoid",
+      productName: "IdleWorld",
+      productVersion: "0.6.6.2",
+      // Copy every save file to the browser's storage as soon as it is written
+      autoSyncPersistentDataPath: true
+    }, progress => {
+      document.getElementById("bar").style.width = progress * 100 + "%";
+    }).then(game => {
+      document.getElementById("loading").remove();
+      canvas.focus();
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") game.SendMessage("WebSave", "SaveAll");
+      });
+    }).catch(message => {
+      document.getElementById("error").textContent = message;
+    });
+  </script>
+</body>
+</html>

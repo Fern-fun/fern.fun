@@ -15,6 +15,7 @@ The whole site is in English, addresses included, because it is for players ever
 - `src/clearing.js`: the forest clearing behind About and Contact, and the soil in the footer
 - `tools/draw_studio_art.py`: draws the pixel art in `public/studio/` (needs Pillow)
 - `src/games/<game>/`: one folder per game with its texts and links (`game.js`), look (`theme.css`) and moving background (`scene.js`)
+- `src/games/shared.css`: layout that all games share
 - `public/games/<game>/`: art of the game
 - `tools/make_pixel_font.py`: makes the web font from the game's bitmap font (needs Pillow and fontTools)
 
@@ -28,6 +29,9 @@ The whole site is in English, addresses included, because it is for players ever
 
 ## Updating the browser demo
 Replace the whole folder `public/drop-the-swarm/demo/` with a new export from the game's repository. Do not edit the files: the demo checks them by hash. `.gitattributes` keeps Git from changing their line endings, and the published repository needs the same rule.
+
+## Updating IdleWorld
+Replace the folder `public/idleworld/play/` with a new WebGL build and set the version in `src/games/idleworld/game.js`. Keep the address: the browser stores the saved games of players for it.
 
 ## Adding a game
 1. Copy `src/games/drop-the-swarm/`, change its texts and look, and add it to `src/games/index.js`.

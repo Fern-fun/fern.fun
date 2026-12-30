@@ -1,0 +1,38 @@
+/* The look of IdleWorld: dark stone, gold edges, blackletter headings and a moonlit forest. */
+.game--idleworld {
+  --gold: #e8b64c;
+  --ink: #ece2cf;
+  --dim: #b0a593;
+  --pixel: "Jersey 15", var(--mono);
+  --heading: "Jacquard 24", serif;
+  --panel: url("/games/idleworld/panel.png") 14 fill / 28px stretch;
+  --button: url("/games/idleworld/button.png") 6 fill / 12px stretch;
+  --button-hover: url("/games/idleworld/button_hover.png") 6 fill / 12px stretch;
+  --button-pressed: url("/games/idleworld/button_pressed.png") 6 fill / 12px stretch;
+  --button-disabled: url("/games/idleworld/button_disabled.png") 6 fill / 12px stretch;
+  --button-ink: #f0e4c4;
+  --shade: 13 18 16;
+  --line: #4d3a24;
+  --highlight: #c9dc8f;
+  --accent: var(--gold);
+  --logo: 708px;
+  background: #100c15;
+}
+.game--idleworld .game-tagline, .game--idleworld .game-status { font-size: 24px; }
+.game--idleworld .game-button { font-size: 26px; }
+.game--idleworld .features h2, .game--idleworld .download h3 { color: var(--gold); }
+.game--idleworld .download h3 { font: 400 36px/36px var(--heading); }
+
+.site-header[data-theme="idleworld"] { --bar-text: #ece2cf; --bar-accent: #e8b64c; background: linear-gradient(#17131d, #17131d) center / calc(100% - 8px) calc(100% - 8px) no-repeat border-box; border-image: url("/games/idleworld/button.png") 6 / 12px stretch; }
+.site-header[data-theme="idleworld"] nav a::before { background: url("/games/idleworld/monsters.png") 0 0 / 96px; width: 24px; height: 24px; margin-top: -14px; left: 2px; }
+
+.game--idleworld .news p { margin-top: 16px; }
+.game--idleworld .news .signed { margin-top: 4px; color: var(--gold); font: 400 26px/32px var(--pixel); }
+
+/* What there is to do, each with a picture of the game */
+.modes { display: grid; gap: 40px; margin-top: 32px; }
+.mode { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 56px); align-items: center; }
+.mode img { display: block; width: 100%; border: 16px solid; border-image: var(--panel); image-rendering: auto; }
+.mode h3 { font: 400 36px/40px var(--heading); color: var(--gold); }
+.mode p { margin-top: 8px; }
+@media (max-width: 760px) { .mode { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
