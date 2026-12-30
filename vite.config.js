@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
 import { parts, sitemap } from "./src/templates.js";
-import { gamePaths } from "./src/games/index.js";
+import { gamePaths, testPaths } from "./src/games/index.js";
 
 const page = (file) => resolve(__dirname, file);
 
@@ -31,7 +31,7 @@ export default defineConfig({
   plugins: [templates()],
   build: {
     rollupOptions: {
-      input: [page("index.html"), page("404.html"), ...gamePaths.map((path) => page(`${path}index.html`))],
+      input: [page("index.html"), page("404.html"), ...[...gamePaths, ...testPaths].map((path) => page(`${path}index.html`))],
     },
   },
 });

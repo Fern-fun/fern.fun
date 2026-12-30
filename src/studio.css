@@ -64,6 +64,10 @@ a:hover { color: var(--lime); }
 .email { display: inline-block; margin-top: 20px; font: 500 clamp(1.5rem, 3vw, 2.25rem)/1.3 var(--pixel-sans); }
 
 /* Privacy policies */
+/* The list of games: one row for each, framed in its own look */
+.games { display: grid; gap: 40px; max-width: 1240px; margin: 0 auto; padding: 24px var(--gutter) 88px; }
+.games h2 { font: 500 clamp(2rem, 4vw, 2.75rem)/1.1 var(--pixel-sans); color: var(--green); }
+
 .legal { max-width: 44rem; padding: clamp(56px, 8vw, 96px) var(--gutter) 64px; margin: 0 auto; }
 .legal h1 { margin-bottom: 16px; font: 500 clamp(2.25rem, 4.4vw, 3.25rem)/1.1 var(--pixel-sans); color: var(--green); text-wrap: balance; }
 .legal h2 { margin: 36px 0 8px; font: 500 1.625rem/1.2 var(--pixel-sans); }

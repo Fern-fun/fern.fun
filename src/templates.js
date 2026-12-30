@@ -91,18 +91,17 @@ const stage = (game, heading) => `
     </div>
   </div>`;
 
-const gamePanel = (game, options) => `
-<section class="game game--${game.slug}" data-theme-area="${game.slug}" aria-label="${game.title}">
-  ${stage(game, "h2")}
-  <div class="game-body">
-    <div class="game-text">
-      <p class="game-status">${game.status}</p>
-      <p class="game-summary">${game.summary}</p>
-      <p><a href="/${game.slug}/">More about ${game.title}</a></p>
-    </div>
-    ${downloadPanel(game, options)}
+// One row in the list of games on the home page. Everything else is on the game's own page.
+const gameCard = (game) => `
+<article class="game game--${game.slug} game-card" data-theme-area="${game.slug}">
+  ${stage(game, "h3")}
+  <div class="game-card-text">
+    <p class="game-status">${game.status}</p>
+    <p class="game-summary">${game.summary}</p>
+    <a class="game-button" href="/${game.slug}/" aria-label="${game.title}: ${game.more.button}">${game.more.button}</a>
+    <p class="download-meta">${game.more.note}</p>
   </div>
-</section>`;
+</article>`;
 
 // Structured data (schema.org), which tells search engines what the pages are about.
 const jsonLd = (data) =>
@@ -142,6 +141,8 @@ const gameData = (game) =>
     publisher: { "@id": organization["@id"] },
   });
 
+const testButton = (url, label) => `<a class="game-button" href="${url}">${label}</a>`;
+
 export const sitemap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -153,7 +154,7 @@ export const parts = (options) => ({
   header: header(),
   footer: footer(),
   "data:home": homeData(),
-  games: games.map((g) => gamePanel(g, options)).join(""),
+  games: games.map(gameCard).join(""),
   email: `<a class="email" href="mailto:${studio.email}">${studio.email}</a>`,
   ...Object.fromEntries(
     games.flatMap((g) => [
@@ -162,6 +163,9 @@ export const parts = (options) => ({
       [`stage:${g.slug}`, stage(g, "h1")],
       [`download:${g.slug}`, downloadPanel(g, options)],
       [`news:${g.slug}`, news(g, options)],
+      ...(g.androidTest
+        ? [[`test:group:${g.slug}`, testButton(g.androidTest.group, "Open group")], [`test:store:${g.slug}`, testButton(g.androidTest.store, "Google Play")]]
+        : []),
     ]),
   ),
 });

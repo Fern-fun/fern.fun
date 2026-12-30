@@ -8,6 +8,7 @@ export const dropTheSwarm = {
   summary:
     "A pixel-art space autobattler where you command the United Solar Union against an endless insect Swarm. You give the orders, your fleet does the fighting.",
   status: "In development",
+  more: { button: "Game page", note: "More information, the Windows download and a demo for your browser." },
 
   // The page <slug>/privacy/, which Google Play links to. Change it before the game handles data differently.
   privacy: true,
@@ -23,6 +24,13 @@ export const dropTheSwarm = {
     button: "Play demo",
     url: "/drop-the-swarm/demo/",
     note: "Plays in your browser. It shows only the space battles. The full game also has planets, shipyards and a galaxy map.",
+  },
+
+  // Closed test on Google Play, explained on the page test/.
+  // Testers join the group. Then the store page asks them to become testers and lets them install the game.
+  androidTest: {
+    group: "https://groups.google.com/g/drop-the-swarm/about",
+    store: "https://play.google.com/store/apps/details?id=com.droptheswarm.game",
   },
 
   // The download goes live when `url` is set. Fill in all four values for the exact file
