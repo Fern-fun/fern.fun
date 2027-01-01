@@ -1,3 +1,4 @@
+import "./count.js";
 import { growFern } from "./fern.js";
 import { startClearing, drawSoil } from "./clearing.js";
 

@@ -27,9 +27,9 @@ const lockedButton = (label) =>
   `<button class="game-button" type="button" disabled><span class="lock" aria-hidden="true"></span>${label}</button>`;
 
 // A version of the game that runs in the browser
-const browserVersion = (v) => `
+const browserVersion = (v, event) => `
     <h3>${v.title}</h3>
-    <a class="game-button" href="${v.url}">${v.button}</a>
+    <a class="game-button" href="${v.url}" data-count="${event}">${v.button}</a>
     <p class="download-meta">${v.note}</p>`;
 
 export function downloadPanel(game, { previewReady = false } = {}) {
@@ -40,7 +40,7 @@ export function downloadPanel(game, { previewReady = false } = {}) {
   }
 
   const main = url
-    ? `<a class="game-button game-button--main" href="${url}">Download</a>
+    ? `<a class="game-button game-button--main" href="${url}" data-count="download-${game.slug}">Download</a>
        <p class="download-meta">For ${d.platform}, version ${d.version}, ${megabytes(d.bytes)}. ${d.note}</p>`
     : `${lockedButton("Download")}
        <p class="download-meta">For ${d.platform}, not out yet</p>`;
@@ -56,12 +56,12 @@ export function downloadPanel(game, { previewReady = false } = {}) {
   const stores = game.stores
     .map((s) =>
       s.url
-        ? `<li><a class="game-button" href="${s.url}">${s.name}</a></li>`
+        ? `<li><a class="game-button" href="${s.url}" data-count="store-${game.slug}">${s.name}</a></li>`
         : `<li>${lockedButton(s.name)}<p class="download-meta">Coming soon</p></li>`,
     )
     .join("");
 
-  const demo = game.demo ? `<div class="demo">${browserVersion(game.demo)}</div>` : "";
+  const demo = game.demo ? `<div class="demo">${browserVersion(game.demo, `demo-${game.slug}`)}</div>` : "";
 
   return `
 <div class="download" id="download">
@@ -141,7 +141,7 @@ const gameData = (game) =>
     publisher: { "@id": organization["@id"] },
   });
 
-const testButton = (url, label) => `<a class="game-button" href="${url}">${label}</a>`;
+const testButton = (url, label, event) => `<a class="game-button" href="${url}"${event ? ` data-count="${event}"` : ""}>${label}</a>`;
 
 export const sitemap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -162,9 +162,9 @@ export const parts = (options) => ({
       [`data:game:${g.slug}`, gameData(g)],
       [`stage:${g.slug}`, stage(g, "h1")],
       ...(g.download ? [[`download:${g.slug}`, downloadPanel(g, options)], [`news:${g.slug}`, news(g, options)]] : []),
-      ...(g.play ? [[`play:${g.slug}`, `<div class="download">${browserVersion(g.play)}</div>`]] : []),
+      ...(g.play ? [[`play:${g.slug}`, `<div class="download">${browserVersion(g.play, `play-${g.slug}`)}</div>`]] : []),
       ...(g.androidTest
-        ? [[`test:group:${g.slug}`, testButton(g.androidTest.group, "Open group")], [`test:store:${g.slug}`, testButton(g.androidTest.store, "Google Play")]]
+        ? [[`test:group:${g.slug}`, testButton(g.androidTest.group, "Open group", `join-test-${g.slug}`)], [`test:store:${g.slug}`, testButton(g.androidTest.store, "Google Play")]]
         : []),
     ]),
   ),
