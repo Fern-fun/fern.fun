@@ -54,7 +54,7 @@ export default defineConfig({
   plugins: [templates(), unityVersions(["idleworld/play"])],
   build: {
     rollupOptions: {
-      input: [page("index.html"), page("404.html"), ...[...gamePaths, ...testPaths].map((path) => page(`${path}index.html`))],
+      input: [page("index.html"), page("404.html"), page("privacy/index.html"), ...[...gamePaths, ...testPaths].map((path) => page(`${path}index.html`))],
     },
   },
 });

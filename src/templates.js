@@ -18,6 +18,7 @@ export const footer = () => `
 <footer class="site-footer">
   <canvas class="soil" aria-hidden="true"></canvas>
   <p>© ${new Date().getFullYear()} ${studio.name}</p>
+  <a href="/privacy/">Privacy</a>
   <a href="mailto:${studio.email}">${studio.email}</a>
 </footer>`;
 
@@ -146,7 +147,7 @@ const testButton = (url, label, event) => `<a class="game-button" href="${url}"$
 export const sitemap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...gamePaths].map((path) => `  <url><loc>${studio.url}/${path}</loc></url>`).join("\n")}
+${["", ...gamePaths, "privacy/"].map((path) => `  <url><loc>${studio.url}/${path}</loc></url>`).join("\n")}
 </urlset>
 `;
 

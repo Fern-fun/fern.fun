@@ -31,7 +31,7 @@ The whole site is in English, addresses included, because it is for players ever
 Replace the whole folder `public/drop-the-swarm/demo/` with a new export from the game's repository. Do not edit the files: the demo checks them by hash. `.gitattributes` keeps Git from changing their line endings, and the published repository needs the same rule.
 
 ## Counting visits
-`src/count.js` sends visits and game clicks to our own counter (repository `stats`). It is off until `.env.production` holds `VITE_COUNT_URL=https://count.fern.fun/event`. Links with `data-count="<event>"` are counted; every event must also be listed in `src/config.js` of the counter. Mark links in videos and posts like this: `https://fern.fun/?from=youtube`.
+`src/count.js` sends visits and game clicks to our own counter (repository `stats`). The address is in `.env.production`; without it nothing is counted. What is counted is explained to visitors in `privacy/index.html`: keep that page true. Links with `data-count="<event>"` are counted; every event must also be listed in `src/config.js` of the counter. Mark links in videos and posts like this: `https://fern.fun/?from=youtube`.
 
 ## Updating IdleWorld
 Replace the folder `public/idleworld/play/` with a new WebGL build and set the version in `src/games/idleworld/game.js`. Keep the address: the browser stores the saved games of players for it.
