@@ -12,10 +12,14 @@
     #track { width: min(420px, 70vw); height: 14px; border: 2px solid #7a5524; background: #1a1420; }
     #bar { width: 0; height: 100%; background: #8e1f22; }
     #error { max-width: 80vw; font: 16px sans-serif; color: #e8dcc8; }
+    /* The game is made for a wide screen; upright on a phone it cannot be read */
+    #turn { display: none; position: fixed; left: 0; right: 0; top: 0; padding: 14px; background: #0d0a12e6; color: #d9a441; font: 18px Georgia, serif; text-align: center; pointer-events: none; }
+    @media (orientation: portrait) and (max-width: 600px) { #turn { display: block; } }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="turn">Turn your phone sideways to play</div>
   <div id="loading">
     <div>IdleWorld</div>
     <div id="track"><div id="bar"></div></div>
